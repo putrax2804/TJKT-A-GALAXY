@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X TJKT A - Galaxy Class</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & CSS Variables */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-dark: #050515;
+      --primary-cyan: #00f0ff;
+      --primary-purple: #7000ff;
+      --accent-pink: #ff007f;
+      --text-light: #e0e6ed;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Canvas Background */
+    #galaxy-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      background: rgba(5, 5, 21, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary-cyan);
+      text-shadow: 0 0 10px var(--primary-cyan);
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-cyan);
+      text-shadow: 0 0 8px var(--primary-cyan);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .hero-badge {
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(112, 0, 255, 0.2);
+      border: 1px solid var(--primary-purple);
+      color: var(--primary-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 5px var(--primary-cyan);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.8rem;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, var(--primary-cyan) 50%, var(--primary-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      color: #a0aec0;
+      margin-bottom: 2rem;
+    }
+
+    .btn-explore {
+      padding: 12px 30px;
+      border: 1px solid var(--primary-cyan);
+      background: transparent;
+      color: var(--primary-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    }
+
+    .btn-explore:hover {
+      background: var(--primary-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 25px var(--primary-cyan);
+    }
+
+    /* Container Global */
+    .container {
+      padding: 5rem 8%;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #fff;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--primary-cyan);
+      margin: 10px auto 0;
+      box-shadow: 0 0 10px var(--primary-cyan);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary-cyan);
+      box-shadow: 0 10px 25px rgba(0, 240, 255, 0.15);
+    }
+
+    .card h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--primary-cyan);
+      margin-bottom: 0.8rem;
+    }
+
+    /* Structure Section */
+    .role-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(255, 0, 127, 0.2);
+      border: 1px solid var(--accent-pink);
+      color: var(--accent-pink);
+      font-size: 0.8rem;
+      border-radius: 12px;
+      margin-top: 0.5rem;
+    }
+
+    /* Schedule Table */
+    .table-container {
+      overflow-x: auto;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    th {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--primary-cyan);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--glass-border);
+      font-size: 0.9rem;
+      color: #718096;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Canvas Galaksi -->
+  <canvas id="galaxy-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">TJKT A</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Beranda</a></li>
+      <li><a href="#about">Profil</a></li>
+      <li><a href="#structure">Pengurus</a></li>
+      <li><a href="#schedule">Jadwal</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-badge">NODE // ORBIT 10.1</div>
+    <h1>X TJKT A</h1>
+    <p>Selamat Datang di Markas Besar Kelas X Teknik Jaringan Komputer dan Telekomunikasi A. Menjelajah Ruang Siber & Teknologi Masa Depan.</p>
+    <a href="#about" class="btn-explore">JELAJAHI KELAS</a>
+  </section>
+
+  <!-- Profil Section -->
+  <section id="about" class="container">
+    <h2 class="section-title">MISI KELAS</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Jaringan Komputer</h3>
+        <p>Mempelajari konfigurasi routing, switching, dan arsitektur jaringan masa depan.</p>
+      </div>
+      <div class="card">
+        <h3>Telekomunikasi</h3>
+        <p>Memahami sistem transmisi gelombang, serat optik, dan komunikasi nirkabel.</p>
+      </div>
+      <div class="card">
+        <h3>Kreativitas Siber</h3>
+        <p>Menghubungkan imajinasi tanpa batas dengan keterampilan teknis tinggi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Struktur Organisasi -->
+  <section id="structure" class="container">
+    <h2 class="section-title">KOMANDO KELAS</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Rokmat S.Pd.</h3>
+        <p>Wali Kelas / Mentor Utama</p>
+        <span class="role-badge">COMMANDER</span>
+      </div>
+      <div class="card">
+        <h3>Aurel</h3>
+        <p>Ketua Kelas</p>
+        <span class="role-badge">CAPTAIN</span>
+      </div>
+      <div class="card">
+        <h3>Izzam</h3>
+        <p>Wakil Ketua Kelas</p>
+        <span class="role-badge">FIRST OFFICER</span>
+      </div>
+      <div class="card">
+        <h3>Indah & Deffa</h3>
+        <p>Sekretaris & Administrasi</p>
+        <span class="role-badge">LOGISTICS</span>
+      </div>
+    <div class="card">
+        <h3>Vitaa & Rahma</h3>
+        <p>Bendahara</p>
+        <span class="role-badge">FINANCE</span>
+     </div>
+     <div class="card">
+        <h3>Januar</h3>
+        <p>Kerohanian</p>
+        <span class="role-badge">JOINT QUR'AN RECITATION</span>
+     </div>
+     <div class="card">
+        <h3>Liaa & Eci</h3>
+        <p>Keamanan</p>
+        <span class="role-badge">CLASS SECURITY</span>
+     </div>
+  </section>
+
+  <!-- Jadwal Pelajaran -->
+  <section id="schedule" class="container">
+    <h2 class="section-title">JADWAL ORBIT</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Hari</th>
+            <th>Mata Pelajaran Utama</th>
+            <th>Jam Pelajaran</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Senin</td>
+            <td>DKK & Matematika</td>
+            <td>07:00 - 15:00</td>
+          </tr>
+          <tr>
+            <td>Selasa</td>
+            <td>IPAS & B.INDONESIA & PAI</td>
+            <td>07:00 - 15:00</td>
+          </tr>
+          <tr>
+            <td>Rabu</td>
+            <td>DKK & B.INGGRIS</td>
+            <td>07:00 - 15:00</td>
+          </tr>
+          <tr>
+            <td>Kamis</td>
+            <td>OLAHRAGA & INFORMATIKA & IPAS</td>
+            <td>07:00 - 15:00</td>
+          </tr>
+          <tr>
+            <td>Jumat</td>
+            <td>SENI BUDAYA & B.SUNDA & SJI & PKN</td>
+            <td>07:00 - 1:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 X TJKT A - All Systems Operational | Built in the Cosmic Realm</p>
+  </footer>
+  
+  <!-- Footer -->
+  <footer>
+    <p>&copy; Created By Rezky X TJKT A</p>
+  </footer>
+
+  <!-- Script untuk Efek Bintang Bergerak -->
+  <script>
+    const canvas = document.getElementById('galaxy-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let stars = [];
+    const numStars = 150;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Star {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random();
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < numStars; i++) {
+      stars.push(new Star());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(star => {
+        star.update();
+        star.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
